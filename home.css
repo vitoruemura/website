@@ -1,0 +1,84 @@
+@font-face {
+    font-family: 'departure';
+    src: url(departure-mono-reg.woff2);
+}
+a {
+    color: #ce88fd;
+}
+
+a:hover {
+    color: #b4f1ff;
+}
+
+a:link{
+    text-decoration: none;
+}
+
+body {
+    background-color: #232320;
+    font-family: departure;
+    max-width: 800px;
+    margin: auto;
+}
+
+.content {
+    border: 1px solid #D4D3C5;
+    border-radius: 20px;
+    color: #D4D3C5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-left: 2vw;
+    padding-right: 2vw;
+    padding-bottom: 15px;
+    margin-left: 2vw;
+    margin-right: 2vw;
+    margin-bottom: 5vw;
+    font-size: 12pt;
+    letter-spacing: 1pt;
+}
+
+.divider {
+    margin: 40px;
+    text-align: center;
+}
+
+.footer {
+    color: #8e8d89;
+    text-align: center;
+    font-size: 10pt;
+    margin: 50px;
+}
+
+hr {
+    border-top: 0.005vw solid #D4D3C5;
+    width: 100%;
+}
+
+.logo {
+    max-width: 300px;
+    margin: auto;
+    margin-top: 2vw;
+    margin-bottom: 2vw;
+}
+
+#logo {
+    max-width: 100%;
+}
+
+.post-img {
+    max-width: 100%;
+
+}
+
+p {
+    text-align: left;
+}
+
+p.caption {
+    text-align: center;
+    font-style: italic;
+    font-size: 10pt;
+    letter-spacing: 1pt;
+}
