@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'departure';
-    src: url(departure-mono-reg.woff2);
+    src: url(./fonts/departure-mono-reg.woff2);
 }
 a {
     color: #ce88fd;
