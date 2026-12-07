@@ -22,9 +22,9 @@ body {
 }
 
 .content {
-    border: 1px solid #ccdae6;
+    border: 1px solid #D4D3C5;
     border-radius: 20px;
-    color: #ccdae6;
+    color: #D4D3C5;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -49,6 +49,10 @@ body {
     text-align: center;
     font-size: 10pt;
     margin: 50px;
+}
+
+h1 {
+    color: #ccdae6;
 }
 
 hr {
