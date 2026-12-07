@@ -22,9 +22,9 @@ body {
 }
 
 .content {
-    border: 1px solid #D4D3C5;
+    border: 1px solid #ccdae6;
     border-radius: 20px;
-    color: #D4D3C5;
+    color: #ccdae6;
     display: flex;
     flex-direction: column;
     align-items: center;
