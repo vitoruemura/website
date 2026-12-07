@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uemura</title>
+  <link rel="stylesheet" href="./portal.css">
+  <link href="/images/fav.png" rel="shortcut icon" type="image/x-icon"/>
+</head>
+<body>
+  <a class="portal" target="_blank" href="https://www.vitoruemura.com">
+    <img class="pupil" id="pupil" src="images/pupil.png" alt="pupil" draggable="false">
+    <div class="lid top" aria-hidden="true"></div>
+    <div class="lid bottom" aria-hidden="true"></div>
+    <img class="structure" src="images/structure.png" alt="a round portal shapped as a moving eye" draggable="false">
+  </a>
+  <script>
+    const pupil = document.getElementById('pupil');
+    const portal = document.querySelector('.portal');
+  
+    // Max travel as a fraction of the artwork size
+    const MAX_X = 0.098, MAX_Y = 0.084;
+  
+    let target = { x: 0, y: 0 }, current = { x: 0, y: 0 };
+  
+    function aim(clientX, clientY) {
+      const r = portal.getBoundingClientRect();
+      // centre of the eye opening within the artwork
+      const cx = r.left + r.width * 0.508, cy = r.top + r.height * 0.495;
+      const dx = (clientX - cx) / (innerWidth / 2);
+      const dy = (clientY - cy) / (innerHeight / 2);
+      const len = Math.hypot(dx, dy);
+      const k = len > 1 ? 1 / len : 1;            // clamp to a circle
+      target.x = dx * k * MAX_X * r.width;
+      target.y = dy * k * MAX_Y * r.height;
+    }
+
+    // ---- Blink ----
+    const BLINK_MS = 320;
+    const lids = document.querySelectorAll('.lid');
+    let blinking = false;
+
+    function blink() {
+    if (blinking) return;
+    blinking = true;
+    lids.forEach(l => l.animate(
+      [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)', offset: 0.4 }, { transform: 'scaleY(0)' }],
+      { duration: BLINK_MS, easing: 'ease-in-out' }
+    ));
+    setTimeout(() => { blinking = false; }, BLINK_MS);
+    }
+
+    // Blink on any click/tap on the page
+    addEventListener('pointerdown', blink);
+
+    // Let the blink finish before following the link
+    portal.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // keep new-tab clicks working
+      e.preventDefault();
+      blink();
+      setTimeout(() => { location.href = portal.href; }, BLINK_MS);
+    });
+  
+    addEventListener('pointermove', e => aim(e.clientX, e.clientY), { passive: true });
+    addEventListener('pointerdown', e => aim(e.clientX, e.clientY), { passive: true });
+    document.addEventListener('mouseleave', () => { target.x = target.y = 0; });
+  
+    (function loop() {
+      current.x += (target.x - current.x) * 0.12;  // smooth easing
+      current.y += (target.y - current.y) * 0.12;
+      pupil.style.transform = `translate(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px)`;
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

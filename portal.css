@@ -1,0 +1,51 @@
+:root {
+    --bg: #282825;
+    --eye-dark: #282825;           /* dark colour seen through the eye opening */
+    --size: min(86vmin, 900px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; background: var(--bg); }
+
+body { display: grid; place-items: center; overflow: hidden;}
+
+.portal {
+    position: relative;
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--eye-dark);   /* shows through the hole = the dark of the eye */
+    cursor: pointer;
+    isolation: isolate;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .6s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.portal:focus-visible { outline: 2px solid #d2d1c3; outline-offset: 8px; }
+
+.portal img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+    user-select: none; -webkit-user-drag: none;
+}
+
+/* pupil sits BEHIND the structure, so the eye opening masks it */
+.pupil     { z-index: 0; will-change: transform; }
+.structure { z-index: 1; }
+
+/* Eyelids: sit between the pupil and the structure, so the hole masks them */
+.lid {
+    position: absolute;
+    left: 29%; width: 43%;
+    height: 12%;
+    z-index: 1;
+    background: var(--eye-dark);
+    transform: scaleY(0);
+    pointer-events: none;
+}
+.lid.top    { top: 37%; transform-origin: top; }
+.lid.bottom { top: 49%; transform-origin: bottom; }
