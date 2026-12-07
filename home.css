@@ -87,8 +87,7 @@ p.caption {
     letter-spacing: 1pt;
 }
 
-p.tag {
-    text-align: right;
+.tag {
     font-size: 9pt;
     letter-spacing: 1pt;
     color: #ccdae6;
@@ -96,4 +95,6 @@ p.tag {
     border-radius: 10px;
     width: fit-content;
     padding: 2px 10px;
-} 
+    margin-top: 50px;
+    text-align: right;
+}
