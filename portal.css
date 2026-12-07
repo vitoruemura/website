@@ -1,6 +1,6 @@
 :root {
-    --bg: #1E1E2D;
-    --eye-dark: #1E1E2D;           /* dark colour seen through the eye opening */
+    --bg: #181828;
+    --eye-dark: #181828;           /* dark colour seen through the eye opening */
     --size: min(86vmin, 900px);
 }
 
