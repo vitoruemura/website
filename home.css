@@ -86,3 +86,14 @@ p.caption {
     font-size: 10pt;
     letter-spacing: 1pt;
 }
+
+p.tag {
+    font-size: 9pt;
+    letter-spacing: 1pt;
+    color: #ccdae6;
+    border: 1px solid #ccdae6;
+    border-radius: 10px;
+    width: fit-content;
+    padding: 2px 10px;
+    justify-self: right;
+} 
