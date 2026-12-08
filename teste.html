@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enter</title>
+<style>
+  :root {
+    --bg: #1E1E2D;
+    --eye-dark: #1E1E2D;           /* dark colour seen through the eye opening */
+    --size: min(86vmin, 900px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--bg); }
+  body { display: grid; place-items: center; overflow: hidden; }
+
+  /* The whole artwork is one link to the homepage */
+  .portal {
+    position: relative;
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--eye-dark);   /* shows through the hole = the dark of the eye */
+    isolation: isolate;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .6s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Only the eye opening is clickable (clip-path also clips the hit area) */
+  .hit {
+    position: absolute;
+    left: 30.8%; top: 38.6%;
+    width: 40.2%; height: 21.4%;
+    z-index: 3;
+    clip-path: ellipse(50% 50% at 50% 50%);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .portal img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+    user-select: none; -webkit-user-drag: none;
+  }
+  /* pupil sits BEHIND the structure, so the eye opening masks it */
+  .pupil     { z-index: 0; will-change: transform; }
+  .structure { z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- Change href to your real homepage URL -->
+<div class="portal">
+  <img class="pupil" id="pupil" src="./images/logos/pupil.png" alt="" draggable="false">
+  <img class="structure" src="./images/logos/structure.png" alt="" draggable="false">
+  <a class="hit" href="./home" aria-label="Enter"></a>
+</div>
+
+<script>
+  const pupil = document.getElementById('pupil');
+  const portal = document.querySelector('.portal');
+
+  // Max travel as a fraction of the artwork size
+  const MAX_X = 0.085, MAX_Y = 0.048;
+
+  let target = { x: 0, y: 0 }, current = { x: 0, y: 0 };
+
+  function aim(clientX, clientY) {
+    const r = portal.getBoundingClientRect();
+    // centre of the eye opening within the artwork
+    const cx = r.left + r.width * 0.508, cy = r.top + r.height * 0.495;
+    const dx = (clientX - cx) / (innerWidth / 2);
+    const dy = (clientY - cy) / (innerHeight / 2);
+    const len = Math.hypot(dx, dy);
+    const k = len > 1 ? 1 / len : 1;            // clamp to a circle
+    target.x = dx * k * MAX_X * r.width;
+    target.y = dy * k * MAX_Y * r.height;
+  }
+
+  // ---- Blink ----
+  const BLINK_MS = 320;
+  let blinking = false;
+
+  // The pupil fades out to the dark behind it, then back in
+  function blink() {
+    if (blinking) return;
+    blinking = true;
+    pupil.animate(
+      [{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }],
+      { duration: BLINK_MS, easing: 'ease-in-out' }
+    );
+    setTimeout(() => { blinking = false; }, BLINK_MS);
+  }
+
+  // Blink on any click/tap on the page
+  addEventListener('pointerdown', blink);
+
+  // Let the blink finish before following the link
+  const hit = document.querySelector('.hit');
+  hit.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // keep new-tab clicks working
+    e.preventDefault();
+    blink();
+    setTimeout(() => { location.href = hit.href; }, BLINK_MS);
+  });
+
+  addEventListener('pointermove', e => aim(e.clientX, e.clientY), { passive: true });
+  addEventListener('pointerdown', e => aim(e.clientX, e.clientY), { passive: true });
+  document.addEventListener('mouseleave', () => { target.x = target.y = 0; });
+
+  (function loop() {
+    current.x += (target.x - current.x) * 0.12;  // smooth easing
+    current.y += (target.y - current.y) * 0.12;
+    pupil.style.transform = `translate(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px)`;
+    requestAnimationFrame(loop);
+  })();
+</script>
+</body>
+</html>
