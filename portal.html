@@ -8,12 +8,23 @@
   <link href="./images/logos/fav.png" rel="shortcut icon" type="image/x-icon"/>
 </head>
 <body>
+  <!--
   <a class="portal" target="_blank" href="./home">
     <img class="pupil" id="pupil" src="images/logos/pupil.png" alt="centro do olho" draggable="false" loading="lazy">
     <div class="lid top" aria-hidden="true"></div>
     <div class="lid bottom" aria-hidden="true"></div>
     <img class="structure" src="images/logos/structure.png" alt="a round portal shapped as a moving eye" draggable="false" loading="eager">
   </a>
+  -->
+  <map name="imagemap">
+    <area class="portal" shape="circle" coords="366,357,154" href="./home" target="_blank" alt="olho">
+  </map>
+  <div class="portal">
+    <img usemap="#imagemap" class="pupil" id="pupil" src="images/logos/pupil.png" alt="centro do olho" draggable="false" loading="lazy">
+    <div class="lid top" aria-hidden="true"></div>
+    <div class="lid bottom" aria-hidden="true"></div>
+    <img class="structure" src="images/logos/structure.png" alt="a round portal shapped as a moving eye" draggable="false" loading="eager">
+  </div>
   <script>
     const pupil = document.getElementById('pupil');
     const portal = document.querySelector('.portal');
