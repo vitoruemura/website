@@ -113,3 +113,7 @@ p.poesia {
     display: flex;
     justify-content: right;
 }
+
+.video {
+    text-align: center;
+}
